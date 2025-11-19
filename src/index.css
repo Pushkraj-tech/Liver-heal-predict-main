@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 213 17% 19%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 17% 19%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 17% 19%;
+
+    /* Medical teal primary color */
+    --primary: 188 78% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Soft medical blue secondary */
+    --secondary: 210 20% 98%;
+    --secondary-foreground: 213 17% 19%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 213 9% 40%;
+
+    /* Medical green accent */
+    --accent: 160 84% 39%;  
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 188 78% 35%;
+
+    /* Medical specific colors */
+    --medical-success: 142 76% 36%;
+    --medical-warning: 38 92% 50%;
+    --medical-danger: 0 84% 60%;
+    --medical-info: 200 98% 39%;
+
+    /* Gradients */
+    --gradient-medical: linear-gradient(135deg, hsl(188 78% 35%), hsl(200 98% 39%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(160 84% 39%));
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 20% 98%));
+
+    /* Shadows */
+    --shadow-medical: 0 10px 25px -5px hsl(188 78% 35% / 0.1);
+    --shadow-card: 0 4px 15px -2px hsl(213 17% 19% / 0.1);
+    --shadow-hover: 0 8px 25px -5px hsl(188 78% 35% / 0.15);
+
+    --radius: 0.5rem;
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medical: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .dark {
+    --background: 213 17% 8%;
+    --foreground: 210 20% 98%;
+
+    --card: 213 17% 10%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 213 17% 10%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 188 78% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 17% 15%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 213 17% 15%;
+    --muted-foreground: 213 9% 65%;
+
+    --accent: 160 84% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 17% 20%;
+    --input: 213 17% 20%;
+    --ring: 188 78% 45%;
+
+    --medical-success: 142 76% 45%;
+    --medical-warning: 38 92% 60%;
+    --medical-danger: 0 84% 65%;
+    --medical-info: 200 98% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  .gradient-medical {
+    background: var(--gradient-medical);
+  }
+  
+  .gradient-success {
+    background: var(--gradient-success);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .shadow-medical {
+    box-shadow: var(--shadow-medical);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-hover {
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .transition-medical {
+    transition: var(--transition-medical);
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

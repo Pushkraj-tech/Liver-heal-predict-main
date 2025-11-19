@@ -1,0 +1,4 @@
+project_id = "prxrarpltewenzwmvyex"
+
+[functions.liver-disease-prediction]
+verify_jwt = true
